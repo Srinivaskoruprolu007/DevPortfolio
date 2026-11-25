@@ -9,6 +9,8 @@ const Sheet = SheetPrimitive.Root;
 
 const SheetTrigger = SheetPrimitive.Trigger;
 
+const SheetTitle = SheetPrimitive.Title;
+
 const SheetPortal = SheetPrimitive.Portal;
 
 const SheetOverlay = React.forwardRef<
@@ -73,5 +75,6 @@ SheetContent.displayName = SheetPrimitive.Content.displayName;
 export {
   Sheet,
   SheetTrigger,
+  SheetTitle,
   SheetContent,
 };

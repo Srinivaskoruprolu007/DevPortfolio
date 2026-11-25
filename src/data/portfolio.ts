@@ -1,4 +1,6 @@
 import CVAI from "../Assets/CVAI.png";
+import Gatherly from "../Assets/Gatherly.png";
+import TAMM from "../Assets/TAMM.jpg";
 
 export const profile = {
   name: "Srinivas Koruprolu",
@@ -99,10 +101,9 @@ export const projects = [
       "OpenRouter",
       "Redis",
     ],
-    image:
-      "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?q=80&w=2024&auto=format&fit=crop",
+    image: Gatherly,
     imageAlt:
-      "Knowledge management dashboard with saved resources and AI-generated summaries",
+      "Gatherly app — knowledge library for capturing, organizing, and summarizing web content with AI",
     github: "https://github.com/Srinivaskoruprolu007/gatherly",
     demo: "https://gatherly-bice.vercel.app/",
     demoLabel: "Live app",
@@ -158,9 +159,8 @@ export const projects = [
       "Contributed to CI/CD workflows and CMS-backed delivery for fast-moving releases.",
     ],
     tags: ["Next.js", "TypeScript", "Payload CMS", "PostgreSQL", "Dynatrace"],
-    image:
-      "https://images.unsplash.com/photo-1567427018141-0584cfcbf1b8?q=80&w=2024&auto=format&fit=crop",
-    imageAlt: "Government services portal with structured navigation and service entry points",
+    image: TAMM,
+    imageAlt: "TAMM Abu Dhabi Government Services portal with search and service navigation",
     demo: "https://www.tamm.abudhabi/",
     demoLabel: "Public site",
   },

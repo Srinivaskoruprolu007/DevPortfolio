@@ -1,7 +1,7 @@
 import { VisitorCounter } from "@/components/VisitorCounter";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import gsap from "gsap";
 import { Menu } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -64,6 +64,7 @@ export function Header() {
 			>
 				<Link
 					to="hero"
+					href="#hero"
 					spy={true}
 					smooth={true}
 					offset={-64}
@@ -90,6 +91,7 @@ export function Header() {
 							<li key={item.to} role="none">
 								<Link
 									to={item.to}
+									href={`#${item.to}`}
 									spy={true}
 									smooth={true}
 									offset={-64}
@@ -117,6 +119,7 @@ export function Header() {
 					>
 						<Link
 							to="contact"
+							href="#contact"
 							spy={true}
 							smooth={true}
 							offset={-64}
@@ -153,13 +156,14 @@ export function Header() {
 						aria-label="Mobile navigation menu"
 					>
 						<nav className="flex flex-col gap-4 mt-12" role="navigation">
-							<div className="mb-4 text-left">
-								<h3 className="text-xl font-semibold text-foreground">Menu</h3>
-							</div>
+							<SheetTitle className="mb-4 text-left text-xl font-semibold text-foreground">
+								Menu
+							</SheetTitle>
 							{navItems.map((item) => (
 								<Link
 									key={item.to}
 									to={item.to}
+									href={`#${item.to}`}
 									spy={true}
 									smooth={true}
 									offset={-64}
@@ -180,6 +184,7 @@ export function Header() {
 							<Button asChild variant="outline" className="mt-2">
 								<Link
 									to="contact"
+									href="#contact"
 									spy={true}
 									smooth={true}
 									offset={-64}

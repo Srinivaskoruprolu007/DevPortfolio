@@ -78,6 +78,7 @@ export function Hero() {
               <Button asChild size="lg" className="px-6">
                 <Link
                   to="projects"
+                  href="#projects"
                   spy={true}
                   smooth={true}
                   offset={-64}
@@ -92,6 +93,7 @@ export function Hero() {
               <Button variant="outline" size="lg" asChild className="px-6">
                 <Link
                   to="contact"
+                  href="#contact"
                   spy={true}
                   smooth={true}
                   offset={-64}

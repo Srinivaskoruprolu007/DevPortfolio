@@ -90,9 +90,9 @@ export function About() {
               {education.map((edu, index) => (
                 <Card key={index} className="border-border/60 bg-card">
                   <CardHeader className="pb-3">
-                    <CardTitle className="flex items-center gap-2 text-base">
-                      <GraduationCap className="h-4 w-4" />
-                      {edu.degree}
+                    <CardTitle className="flex items-start gap-2 text-base">
+                      <GraduationCap className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                      <span>{edu.degree}</span>
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
