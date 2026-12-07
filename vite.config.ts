@@ -1,9 +1,28 @@
 import react from "@vitejs/plugin-react";
-import path from "path";
-import { defineConfig } from "vite";
+import fs from "node:fs";
+import path from "node:path";
+import { defineConfig, type Plugin } from "vite";
+
+function dynamicSitemapLastmod(): Plugin {
+  return {
+    name: "dynamic-sitemap-lastmod",
+    closeBundle() {
+      const sitemapPath = path.resolve(__dirname, "dist/sitemap.xml");
+      if (!fs.existsSync(sitemapPath)) return;
+
+      const today = new Date().toISOString().slice(0, 10);
+      const xml = fs.readFileSync(sitemapPath, "utf8");
+      const updated = xml.replace(
+        /<lastmod>[^<]*<\/lastmod>/g,
+        `<lastmod>${today}</lastmod>`
+      );
+      fs.writeFileSync(sitemapPath, updated, "utf8");
+    },
+  };
+}
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), dynamicSitemapLastmod()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

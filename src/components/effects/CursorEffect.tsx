@@ -77,8 +77,8 @@ export function CursorEffect() {
 
         ctx.beginPath();
         ctx.arc(particle.x, particle.y, radius, 0, Math.PI * 2);
-        const alpha = lifeRatio * 0.6;
-        ctx.fillStyle = `rgba(59, 130, 246, ${alpha})`;
+        const alpha = lifeRatio * 0.45;
+        ctx.fillStyle = `rgba(16, 185, 129, ${alpha})`;
         ctx.fill();
 
         const gradient = ctx.createRadialGradient(
@@ -89,8 +89,8 @@ export function CursorEffect() {
           particle.y,
           glowRadius || 0.001
         );
-        gradient.addColorStop(0, `rgba(59, 130, 246, ${alpha * 0.5})`);
-        gradient.addColorStop(1, "rgba(59, 130, 246, 0)");
+        gradient.addColorStop(0, `rgba(16, 185, 129, ${alpha * 0.45})`);
+        gradient.addColorStop(1, "rgba(16, 185, 129, 0)");
         ctx.fillStyle = gradient;
         ctx.fillRect(
           particle.x - 10 * lifeRatio,

@@ -51,10 +51,10 @@ const FIELD_ERROR_CLASS =
   "flex items-center gap-2 rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive";
 
 function getEnhancedInputClassName(hasError: boolean, baseClassName: string) {
-  return `${baseClassName} transition-all duration-300 input-enhanced ${
+  return `${baseClassName} transition-colors duration-200 input-enhanced ${
     hasError
-      ? "border-destructive focus:border-destructive focus:ring-destructive shadow-[0_0_0_3px_rgba(239,68,68,0.1)]"
-      : "hover:border-primary/50 focus:shadow-[0_0_0_3px_rgba(59,130,246,0.1)]"
+      ? "border-destructive focus-visible:ring-destructive"
+      : "hover:border-primary/50"
   }`;
 }
 
@@ -99,7 +99,7 @@ export function ContactForm() {
   };
 
   return (
-    <div className="glass mx-auto max-w-none rounded-[28px] border border-border/60 p-6 shadow-custom-xl sm:p-8">
+    <div className="rounded-2xl border border-border/80 bg-card/60 p-6 shadow-custom-sm sm:p-8">
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
@@ -107,11 +107,14 @@ export function ContactForm() {
           aria-labelledby="contact-form-heading"
           noValidate
         >
-          <div className="mb-8 text-center">
-            <h3 id="contact-form-heading" className="mb-2 text-2xl font-bold">
+          <div className="border-b border-border/70 pb-5">
+            <h3
+              id="contact-form-heading"
+              className="font-heading text-xl font-semibold text-foreground sm:text-2xl"
+            >
               Start the conversation
             </h3>
-            <p className="text-muted-foreground">
+            <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
               A few details about the product, scope, or team is more than
               enough to get started.
             </p>
@@ -283,24 +286,25 @@ function ContactFieldError({
 
 function ContactSubmitSection({ isSubmitting }: { isSubmitting: boolean }) {
   return (
-    <div className="pt-4">
+    <div className="pt-2">
       <Button
         type="submit"
-        className="btn-gradient h-14 w-full text-lg font-semibold shadow-custom-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-custom-xl disabled:hover:scale-100"
+        size="lg"
+        className="h-12 w-full text-base font-medium"
         disabled={isSubmitting}
         aria-describedby="submit-help"
       >
         {isSubmitting ? (
           <>
-            <Loader2 className="mr-3 h-5 w-5 animate-spin" aria-hidden="true" />
-            <span className="animate-pulse">Sending message...</span>
+            <Loader2 className="mr-2.5 h-4 w-4 animate-spin" aria-hidden="true" />
+            <span>Sending message...</span>
           </>
         ) : (
           <span>Send message</span>
         )}
       </Button>
 
-      <p id="submit-help" className="mt-4 text-center text-sm text-muted-foreground">
+      <p id="submit-help" className="mt-3 text-center text-xs text-muted-foreground">
         I typically respond within one business day.
       </p>
     </div>

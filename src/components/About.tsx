@@ -1,110 +1,127 @@
+import { SectionShell } from "@/components/layout/SectionShell";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { education, profile } from "@/data/portfolio";
+import { education, experience, profile } from "@/data";
 import {
-  useAppleParallax,
-  useScrollAnimation,
-} from "@/hooks/use-gsap-animations";
-import { Download, ExternalLink, GraduationCap } from "lucide-react";
+  Award,
+  Download,
+  ExternalLink,
+  GraduationCap,
+} from "lucide-react";
 
 export function About() {
-  const sectionRef = useScrollAnimation();
-  const backgroundRef = useAppleParallax(0.3);
+  const currentOrg = experience[0];
 
   return (
-    <section
+    <SectionShell
       id="about"
-      className="relative py-14 md:py-18"
-      aria-labelledby="about-heading"
+      index="01"
+      eyebrow="About"
+      title="Building practical interfaces and dependable product experiences."
     >
-      <div
-        ref={backgroundRef}
-        className="absolute inset-0 -z-10"
-        aria-hidden="true"
-      >
-        <div className="absolute left-10 top-20 h-72 w-72 rounded-full bg-accent/5 blur-3xl" />
-        <div className="absolute bottom-20 right-10 h-96 w-96 rounded-full bg-primary/5 blur-3xl" />
-      </div>
-
-      <div className="container relative z-10 mx-auto max-w-6xl px-4">
-        <div
-          ref={sectionRef}
-          className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start"
-        >
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-primary">
-              About
-            </p>
-            <h2
-              id="about-heading"
-              className="mt-3 text-2xl font-semibold leading-tight text-foreground sm:text-3xl"
-            >
-              Building practical interfaces and dependable product experiences.
-            </h2>
-            <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-12">
+        {/* Left: Authentic Narrative + Hairline Facts Strip */}
+        <div className="flex flex-col justify-between gap-8 lg:col-span-7 lg:pr-4">
+          <div className="space-y-6">
+            <p className="max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">
               {profile.about}
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Button asChild variant="outline">
-                <a
-                  href={profile.resumeViewUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2"
-                >
-                  <Download className="h-4 w-4" />
-                  View Resume
-                </a>
-              </Button>
-              <Button asChild variant="outline" size="sm">
-                <a
-                  href={profile.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2"
-                >
-                  <ExternalLink className="h-4 w-4" />
-                  LinkedIn
-                </a>
-              </Button>
-              <Button asChild variant="outline" size="sm">
-                <a
-                  href={profile.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2"
-                >
-                  <ExternalLink className="h-4 w-4" />
-                  GitHub
-                </a>
-              </Button>
+            {/* Architectural Hairline Facts Strip (matching Hero Workbench) */}
+            <div className="grid grid-cols-2 divide-x divide-border/80 border-y border-border/80">
+              <div className="py-4 pr-4">
+                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+                  Location
+                </p>
+                <p className="mt-1 font-heading text-sm font-semibold text-foreground sm:text-base">
+                  {profile.location}
+                </p>
+              </div>
+              <div className="py-4 pl-5">
+                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+                  Current Studio
+                </p>
+                <p className="mt-1 font-heading text-sm font-semibold text-foreground sm:text-base">
+                  {currentOrg?.company} · {currentOrg?.totalPeriod}
+                </p>
+              </div>
             </div>
           </div>
 
-          <div>
-            <h3 className="mb-4 text-lg font-semibold text-foreground">
-              Education
+          <div className="flex flex-wrap items-center gap-3">
+            <Button asChild>
+              <a
+                href={profile.resumeViewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                View Resume
+              </a>
+            </Button>
+            <Button asChild variant="outline">
+              <a
+                href={profile.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2"
+              >
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                LinkedIn
+              </a>
+            </Button>
+            <Button asChild variant="outline">
+              <a
+                href={profile.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2"
+              >
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                GitHub
+              </a>
+            </Button>
+          </div>
+        </div>
+
+        {/* Right: Education & Certifications Editorial Ledger */}
+        <div className="lg:col-span-5">
+          <div className="mb-4 flex items-center justify-between">
+            <h3 className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+              Education &amp; Certifications
             </h3>
-            <div className="grid gap-4">
-              {education.map((edu, index) => (
-                <Card key={index} className="border-border/60 bg-card">
-                  <CardHeader className="pb-3">
-                    <CardTitle className="flex items-start gap-2 text-base">
-                      <GraduationCap className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                      <span>{edu.degree}</span>
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="font-medium">{edu.school}</p>
-                    <p className="text-sm text-muted-foreground">{edu.year}</p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
+            <span className="font-mono text-xs text-primary">
+              {education.length} entries
+            </span>
+          </div>
+
+          <div className="divide-y divide-border/80 border-y border-border/80">
+            {education.map((edu, index) => {
+              const Icon = index === 0 ? GraduationCap : Award;
+
+              return (
+                <div key={edu.degree} className="py-4 first:pt-4 last:pb-4">
+                  <div className="mb-1.5 flex items-center justify-between gap-3">
+                    <span className="inline-flex items-center gap-2 font-mono text-xs text-primary">
+                      <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      {edu.school}
+                    </span>
+                    <span className="shrink-0 font-mono text-xs text-muted-foreground">
+                      {edu.year}
+                    </span>
+                  </div>
+                  <h4 className="font-heading text-sm font-semibold leading-snug text-foreground sm:text-base">
+                    {edu.degree}
+                  </h4>
+                  <p className="mt-1.5 text-xs leading-6 text-muted-foreground">
+                    {edu.description}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
-    </section>
+    </SectionShell>
   );
 }
