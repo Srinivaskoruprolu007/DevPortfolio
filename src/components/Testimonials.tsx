@@ -1,106 +1,115 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { motion } from "framer-motion";
-import { Quote, Star } from "lucide-react";
-import { useInView } from "react-intersection-observer";
-
-const localTestimonials = [
-	{
-		name: "Somesh Nautiyal",
-		role: "Team Lead at Capgemini",
-		content:
-			"Srinivas is a high-performing full-stack developer whose work on large-scale enterprise modules improved performance and reduced deployment risk. As a mentor, I saw him take ownership, lead architecture discussions, and drive successful deliveries across teams.",
-		rating: 5,
-	},
-	{
-		name: "Soham Debnath",
-		role: "Senior Application Developer at Capgemini",
-		content:
-			"Srinivas consistently delivered production-grade code and cross-team collaboration with strong communication. His focus on TypeScript safety, API design, and test automation made a measurable difference in our release quality.",
-		rating: 5,
-	},
-	{
-		name: "V Venugopal",
-		role: "Manager at Capgemini",
-		content:
-			"I appreciate Srinivas’ diligent efforts in meeting the project deliverables on time, and I especially value his thoroughness in coordinating with the team. His commitment and attention to detail greatly contributed to our overall success.",
-		rating: 4,
-	},
-];
+import { SectionShell } from "@/components/layout/SectionShell";
+import { testimonials } from "@/data";
+import { motion, useReducedMotion } from "framer-motion";
+import { Quote } from "lucide-react";
+import { useState } from "react";
 
 export function Testimonials() {
-	const [ref, inView] = useInView({
-		triggerOnce: true,
-		threshold: 0.1,
-	});
+  const [featuredIndex, setFeaturedIndex] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
 
-	return (
-		<section
-			className="bg-muted/30 py-14 md:py-20"
-			aria-labelledby="testimonials-heading"
-		>
-			<div className="container max-w-6xl px-4 mx-auto">
-				<motion.div
-					ref={ref}
-					initial={{ opacity: 0, y: 20 }}
-					animate={inView ? { opacity: 1, y: 0 } : {}}
-					transition={{ duration: 0.5 }}
-				>
-					<h2
-						id="testimonials-heading"
-						className="mb-4 text-3xl font-bold text-center sm:text-4xl"
-					>
-						Recommendations from teammates
-					</h2>
-					<p className="max-w-3xl mx-auto mb-10 text-base leading-7 text-center text-muted-foreground">
-						Feedback from people I have worked with in delivery-heavy
-						environments where code quality, collaboration, and ownership
-						mattered every week.
-					</p>
+  const featured = testimonials[featuredIndex] ?? testimonials[0];
+  const secondary = testimonials
+    .map((item, idx) => ({ item, idx }))
+    .filter(({ idx }) => idx !== featuredIndex);
 
-					<div className="grid max-w-5xl gap-6 mx-auto md:grid-cols-2">
-						{localTestimonials.map((testimonial, index) => (
-							<motion.div
-								key={`${testimonial.name}-${index}`}
-								initial={{ opacity: 0, y: 20 }}
-								animate={inView ? { opacity: 1, y: 0 } : {}}
-								transition={{ duration: 0.5, delay: index * 0.2 }}
-							>
-								<Card className="h-full border-border/60 bg-card/80">
-									<CardContent className="p-6">
-										<Quote
-											className="w-8 h-8 mb-4 text-primary/70"
-											aria-hidden="true"
-										/>
-										<div
-											className="flex mb-4"
-											aria-label={`${testimonial.rating} out of 5 stars`}
-										>
-											{[...Array(testimonial.rating)].map((_, i) => (
-												<Star
-													key={i}
-													className="w-4 h-4 text-yellow-400 fill-yellow-400"
-													aria-hidden="true"
-												/>
-											))}
-										</div>
-										<blockquote className="mb-5 italic leading-7 text-muted-foreground">
-											"{testimonial.content}"
-										</blockquote>
-										<footer>
-											<cite className="not-italic font-semibold">
-												{testimonial.name}
-											</cite>
-											<p className="text-sm text-muted-foreground">
-												{testimonial.role}
-											</p>
-										</footer>
-									</CardContent>
-								</Card>
-							</motion.div>
-						))}
-					</div>
-				</motion.div>
-			</div>
-		</section>
-	);
+  return (
+    <SectionShell
+      id="testimonials"
+      index="05"
+      eyebrow="Endorsements"
+      title="Recommendations from teammates"
+      description="Feedback from people I have worked with in delivery-heavy environments where code quality, collaboration, and ownership mattered every week."
+    >
+      {/* Featured Editorial Quotation */}
+      {featured && (
+        <motion.div
+          key={featured.name}
+          initial={prefersReducedMotion ? false : { y: 8 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.3, ease: "easeOut" }}
+          className="grid gap-6 border-b border-border/80 pb-10 lg:grid-cols-12 lg:gap-12 lg:pb-12"
+        >
+          <div className="flex flex-col justify-between gap-4 lg:col-span-4">
+            <div className="flex items-center gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-primary/25 bg-primary/10 text-primary">
+                <Quote className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <span className="font-mono text-xs font-medium tracking-[0.18em] text-primary">
+                05.{featuredIndex + 1} · FEATURED
+              </span>
+            </div>
+
+            <footer className="border-l-2 border-primary/40 pl-4">
+              <cite className="block font-heading text-lg font-semibold not-italic text-foreground">
+                {featured.name}
+              </cite>
+              <p className="mt-0.5 text-sm text-muted-foreground">
+                {featured.role}
+              </p>
+              <p
+                className="mt-2 font-mono text-xs text-primary"
+                aria-label={`Rated ${featured.rating} out of 5`}
+              >
+                {featured.rating}/5 rating
+              </p>
+            </footer>
+          </div>
+
+          <div className="lg:col-span-8">
+            <blockquote className="font-heading text-xl font-medium leading-relaxed tracking-tight text-foreground sm:text-2xl lg:text-[1.65rem] lg:leading-[1.45]">
+              &ldquo;{featured.content}&rdquo;
+            </blockquote>
+          </div>
+        </motion.div>
+      )}
+
+      {/* Secondary Editorial Perspectives (Interactive Selection) */}
+      <div className="grid divide-y divide-border/80 border-b border-border/80 md:grid-cols-2 md:divide-x md:divide-y-0">
+        {secondary.map(({ item, idx }) => (
+          <div
+            key={item.name}
+            className="flex flex-col justify-between gap-6 py-7 md:px-8 md:first:pl-0 md:last:pr-0"
+          >
+            <div className="space-y-4">
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-mono text-xs text-primary">
+                  05.{idx + 1}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setFeaturedIndex(idx)}
+                  className="rounded-full border border-border bg-card/60 px-3 py-1 font-mono text-[11px] text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  aria-label={`Feature recommendation from ${item.name}`}
+                >
+                  Focus quote
+                </button>
+              </div>
+
+              <blockquote className="text-sm leading-7 text-muted-foreground">
+                &ldquo;{item.content}&rdquo;
+              </blockquote>
+            </div>
+
+            <footer className="flex items-baseline justify-between gap-4 border-t border-border/60 pt-4">
+              <div>
+                <cite className="block font-heading text-sm font-semibold not-italic text-foreground">
+                  {item.name}
+                </cite>
+                <p className="mt-0.5 text-xs text-muted-foreground">
+                  {item.role}
+                </p>
+              </div>
+              <span
+                className="shrink-0 font-mono text-xs text-muted-foreground"
+                aria-label={`Rated ${item.rating} out of 5`}
+              >
+                {item.rating}/5
+              </span>
+            </footer>
+          </div>
+        ))}
+      </div>
+    </SectionShell>
+  );
 }
